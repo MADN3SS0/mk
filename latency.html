@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>MK · teste de latência</title>
+<body style="font:15px system-ui;max-width:520px;margin:30px auto">
+<h1>Teste de latência (28 ligações)</h1>
+<p>Usa uma conta de teste que já tenha pelo menos uma conversa. Envia 30 mensagens de teste para a primeira conversa (ficam gravadas). Demora cerca de 2 minutos.</p>
+<input id="e" placeholder="email"> <input id="p" type="password" placeholder="palavra-passe"> <button id="go">Começar</button>
+<pre id="out"></pre>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+const out = t => document.getElementById('out').textContent += t + '\n';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+document.getElementById('go').onclick = async () => {
+  const C = window.MK_CONFIG, make = i => supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, {auth:{persistSession:false, autoRefreshToken:false, storageKey:'lat' + i}});
+  const main = make('main');
+  const {data, error} = await main.auth.signInWithPassword({email: e.value, password: p.value});
+  if (error) return out('Erro de login: ' + error.message);
+  const conv = (await main.rpc('my_conversations')).data?.[0];
+  if (!conv) return out('Essa conta não tem conversas.');
+  const sent = new Map(), samples = [], clients = [];
+  for (let i = 0; i < 28; i++) {
+    const c = make(i); clients.push(c); await c.realtime.setAuth(data.session.access_token);
+    await new Promise(res => c.channel('user:' + data.user.id, {config:{private:true}})
+      .on('broadcast', {event:'message'}, ({payload}) => { const t = sent.get(payload.content); if (t) samples.push(performance.now() - t); })
+      .subscribe(s => { if (s !== 'JOINING') res(); }));
+  }
+  out('28 clientes ligados. A enviar…');
+  for (let i = 0; i < 30; i++) {
+    const text = 'teste ' + Date.now() + ' ' + i; sent.set(text, performance.now());
+    const r = await main.rpc('send_message', {p_conv: conv.id, p_kind:'text', p_content: text});
+    if (r.error || !r.data.ok) out('Falhou o envio ' + i);
+    await sleep(3200);
+  }
+  await sleep(3000);
+  samples.sort((a, b) => a - b);
+  if (!samples.length) return out('Não chegou nenhuma mensagem.');
+  out(`Recebidas: ${samples.length}/840`);
+  out(`Média: ${Math.round(samples.reduce((a, b) => a + b, 0) / samples.length)} ms`);
+  out(`Mediana: ${Math.round(samples[Math.floor(samples.length / 2)])} ms`);
+  out(`p95: ${Math.round(samples[Math.floor(samples.length * .95)])} ms`);
+  clients.forEach(c => c.removeAllChannels());
+};
+</script>
