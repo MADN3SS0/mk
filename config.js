@@ -3,5 +3,5 @@
 window.MK_CONFIG = {
   SUPABASE_URL: "https://toohhzwokxfprqhdaqxq.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_sutfeb8hJbHJ1ZZTHehYhQ_8BRYdISd",
-  KLIPY_KEY: ""   // opcional: sem chave, o botão GIF fica escondido
+  KLIPY_KEY: "WxBsGzFwjTjq9I2j3fbxEmc80AZO4DDbshrs0t6nZd3CW1LioulqvLVjxOQEJ700" 
 };
