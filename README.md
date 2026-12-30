@@ -1,8 +1,8 @@
-# MK 1.1
+# MK 1.2
 
 App de mensagens privada para turmas e grupos pequenos. Funciona no navegador (PC e telemóvel) e não tem serviços pagos.
 
-**Versão 1.1**: zoom bloqueado, texto maior no telemóvel, GIFs, fotos, "Vista", administração e proteção contra spam.
+**Versão 1.2**: zoom bloqueado, texto maior no telemóvel, GIFs, fotos, "Vista", administração e proteção contra spam.
 
 ## O que tem
 
