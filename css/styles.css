@@ -1,10 +1,10 @@
-:root{--bg:#fff;--side:#fff;--chat:#f4f5f2;--in:#fff;--out:#dcf8c6;--tx:#111b21;--mut:#5f6b72;--line:#e4e7e5;--acc:#147a4a;--seen:#1d7fd1;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111b21;--side:#111b21;--chat:#0b141a;--in:#202c33;--out:#005c4b;--tx:#e9edef;--mut:#a3b0b8;--line:#2a3942;--acc:#1f9d68;--seen:#53bdeb;color-scheme:dark}}
+:root{--backdrop:radial-gradient(circle at 15% 25%,#fff 0,#c9d0ff 16%,transparent 38%),radial-gradient(circle at 88% 82%,#ffd6e8 0,#c7e8ff 24%,transparent 50%),linear-gradient(135deg,#e6e9f4,#f7f5fb);--bg:rgba(255,255,255,.55);--side:rgba(255,255,255,.42);--chat:transparent;--in:rgba(255,255,255,.72);--out:linear-gradient(135deg,rgba(150,160,255,.55),rgba(255,150,190,.42));--tx:#14161c;--mut:#5d6470;--line:rgba(20,22,30,.1);--acc:#5f63e8;--seen:#3d7cf0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--backdrop:radial-gradient(circle at 18% 30%,#f5f6fa 0,#8a93a3 10%,#2a2f3a 26%,transparent 40%),radial-gradient(circle at 85% 75%,#8d96a6 0,#171a20 22%,transparent 40%),linear-gradient(135deg,#1a1c23,#0b0b0d);--bg:rgba(24,25,31,.5);--side:rgba(30,31,38,.42);--chat:transparent;--in:rgba(255,255,255,.1);--out:linear-gradient(135deg,rgba(120,130,255,.4),rgba(255,130,180,.3));--tx:#f2f3f7;--mut:#a4abb8;--line:rgba(255,255,255,.12);--acc:#9ea3ff;--seen:#8ec5ff;color-scheme:dark}}
 *{box-sizing:border-box;margin:0}
-body{font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+body{font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--backdrop) fixed;background-color:#e6e9f4;color:var(--tx)}
 #root{height:100dvh}
 button,input,textarea,select{font:inherit;color:inherit}
-input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input,textarea,select{background:var(--in);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 button{background:none;border:0;cursor:pointer;border-radius:8px;padding:8px 10px}
 button:disabled{opacity:.45;cursor:default}
 .btn{background:var(--acc);color:#fff;font-weight:600}
@@ -131,3 +131,17 @@ dialog .item{min-height:48px;gap:12px;border-radius:10px}
 .ib.back{display:none}
 @media (max-width:720px){.ib.back{display:inline-grid}}
 .ib[aria-label="Opções"] .ic{stroke-width:3}
+
+/* ---------- glass ---------- */
+.side,.main>.bar,.compose,.pin,.pop,.warn,.down,dialog{-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3)}
+.side{background:var(--side)}
+.main>.bar,.compose{background:var(--bg)}
+.side,.main>.bar,.compose{border-color:var(--line)}
+.item:hover,.item.on{background:var(--in)}
+.bubble{background:var(--in);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(20,22,40,.12)}
+.mine .bubble{background:var(--out)}
+.day,.chip{background:var(--in)}
+dialog{background:var(--bg);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.opt{background:var(--in)}
+.pop{background:var(--bg)}
