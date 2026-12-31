@@ -3,7 +3,7 @@ const CFG = window.MK_CONFIG;
 const root = document.getElementById('root'), dlg = document.getElementById('dlg');
 const REDIRECT = location.origin + location.pathname;
 const EMOJIS = '😀 😂 🤣 😊 😍 😘 😎 🤔 😅 😭 😡 😱 🥳 😴 🤯 🙄 😏 🥲 😇 🤓 👍 👎 👏 🙏 💪 🤝 👀 🔥 ✨ 🎉 ❤️ 💔 💯 ✅ ❌ ⚽ 🎮 🎵 🍕 🍔 ☕ 📚 ✏️ 🧠 💀 🤡 🐶 🐱'.split(' ');
-const AVATARS = Array.from({length:12}, (_,i) => `avatars/${String(i+1).padStart(2,'0')}.svg`);
+const AVATARS = [...Array.from({length:12}, (_,i) => `avatars/${String(i+1).padStart(2,'0')}.svg`), 'avatars/99.svg'];
 
 let sb, me = null, settings = {}, convs = [], cur = null, msgs = [], channel = null, started = false, recovering = false;
 let loadingOld = false, noMore = false, readTimer = null, lastReadSent = {}, lastTyping = 0, typers = {};
