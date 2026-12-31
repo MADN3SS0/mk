@@ -65,7 +65,8 @@ function errText(e) {
 async function rpc(name, args) { const {data, error} = await sb.rpc(name, args); if (error) throw error; return data; }
 const guard = fn => async (...a) => { try { await fn(...a); } catch (e) { console.error(e); toast(errText(e)); } };
 function modal(title, ...body) {
-  dlg.replaceChildren(h('div', {class:'line'}, h('h2', {class:'grow'}, title), ib('close', 'Fechar', () => dlg.close())), ...body);
+  const kids = body.flat().filter(x => x != null && x !== false);
+  dlg.replaceChildren(h('div', {class:'line'}, h('h2', {class:'grow'}, title), ib('close', 'Fechar', () => dlg.close())), ...kids);
   if (!dlg.open) dlg.showModal();
 }
 async function compress(file, side, maxBytes) {
